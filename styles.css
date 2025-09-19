@@ -1,3 +1,37 @@
+/* Basic top search area styling */
+#search-container {
+  margin: 1.5rem 0 2rem 0;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+#search-container label {
+  margin-right: 0.5rem;
+}
+#search-container input[type="text"],
+#search-container select,
+#search-container button {
+  margin-right: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+}
+#search-container input[type="text"],
+#search-container select {
+  border: 1px solid #aaa;
+  border-radius: 3px;
+}
+#search-container button {
+  border: 1px solid #888;
+  border-radius: 3px;
+  background: #e0e0e0;
+  color: #222;
+  cursor: pointer;
+}
+#search-container button:hover {
+  background: #cccccc;
+}
 /* Ordered list as Roman numerals */
 .butterfly-list {
   list-style-type: upper-roman;
@@ -12,12 +46,12 @@
 /* Table with rounded outer corners + inner grid */
 .butterfly-list table {
   width: 100%;
-  border: 1px solid #444;
+  border: 2px solid #000000;
   border-radius: 10px;
   border-collapse: separate; /* allow radius to show */
   border-spacing: 0;         /* no gaps between cells */
   overflow: hidden;          /* clip to rounded corners */
-  background: #ffe1e1;
+  background: #e9ffe4;
 }
 
 /* Cell borders + spacing */
