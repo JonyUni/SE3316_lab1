@@ -89,6 +89,7 @@ searchBox.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
     findMatches(searchBox.value);
   }});
+
 // Populate scientific name dropdown
 const sciDropdown = document.getElementById('scientific-dropdown');
 if (sciDropdown) {
