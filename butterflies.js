@@ -99,4 +99,13 @@ if (sciDropdown) {
     opt.textContent = butterfly.scientificName;
     sciDropdown.appendChild(opt);
   });
+  // Show info when a butterfly is selected
+  sciDropdown.addEventListener('change', function() {
+    const selected = sciDropdown.value;
+    if (!selected) return;
+    const butterfly = butterfliesData.find(b => b.scientificName === selected);
+    if (butterfly) {
+      alert(`Common Name: ${butterfly.commonName}\nDescription: ${butterfly.description}`);
+    }
+  });
 }
