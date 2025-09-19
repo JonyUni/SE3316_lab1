@@ -1,0 +1,49 @@
+/* Use Roman numerals for the ordered list */
+.butterfly-list {
+  list-style-type: upper-roman;
+  margin: 0;
+  padding-left: 2rem; /* space for numerals */
+}
+
+/* Each list item */
+.butterfly-list > li {
+  margin: 1.5rem 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Tables with visible grid borders */
+.butterfly-list table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #444;
+}
+
+/* Caption as table title */
+.butterfly-list caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  padding: 0.4rem;
+  background: #f3f3f3;
+  border: 1px solid #444;
+  border-bottom: none;
+}
+
+/* Table cells and headers */
+.butterfly-list th,
+.butterfly-list td {
+  border: 1px solid #444;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Headers styled slightly differently */
+.butterfly-list th {
+  background: #fafafa;
+  width: 12rem;
+}
+
