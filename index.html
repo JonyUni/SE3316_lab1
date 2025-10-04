@@ -14,9 +14,21 @@
     <label for="butterfly-search"><strong>Search Butterflies:</strong></label>
     <input type="text" id="butterfly-search" placeholder="Type to search...">
     <button id="search-btn">Search</button>
-          <select id="scientific-dropdown">
-        <option value="">-- Select Scientific Name --</option>
-      </select>
+
+    <!-- Butterfly type checkboxes (all checked by default) -->
+    <fieldset id="type-filters" style="display:inline-block; margin-left:1rem; border:0; padding:0;">
+      <legend style="font-weight:600; margin-right:0.5rem;">Types:</legend>
+      <label><input type="checkbox" class="type-filter" value="Monarch" checked> Monarch</label>
+      <label><input type="checkbox" class="type-filter" value="Zebra Longwing" checked> Zebra Longwing</label>
+      <label><input type="checkbox" class="type-filter" value="Crimson-patched Longwing" checked> Crimson-patched Longwing</label>
+      <label><input type="checkbox" class="type-filter" value="Common Buckeye" checked> Common Buckeye</label>
+      <label><input type="checkbox" class="type-filter" value="American Copper" checked> American Copper</label>
+      <label><input type="checkbox" class="type-filter" value="Mourning Cloak" checked> Mourning Cloak</label>
+      <label><input type="checkbox" class="type-filter" value="Giant Swallowtail" checked> Giant Swallowtail</label>
+      <label><input type="checkbox" class="type-filter" value="Cabbage White" checked> Cabbage White</label>
+      <label><input type="checkbox" class="type-filter" value="Red Admiral" checked> Red Admiral</label>
+      <label><input type="checkbox" class="type-filter" value="Painted Lady" checked> Painted Lady</label>
+    </fieldset>
     </div>
 <ol class="butterfly-list" id="butterfly-list">
   <li>

@@ -64,12 +64,22 @@ function findMatches(q) {
     return [];
   }
 
-  // Find matches in both commonName and description
-  const matches = butterfliesData.filter(butterfly =>
+  // Determine selected types from the checkboxes
+  const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
+
+  // Find matches in commonName, description or scientificName
+  let matches = butterfliesData.filter(butterfly =>
     butterfly.commonName.toLowerCase().includes(q) ||
     butterfly.description.toLowerCase().includes(q) ||
     butterfly.scientificName.toLowerCase().includes(q)
   );
+
+  // Filter matches further by selected types (if any). If none selected, no results.
+  if (selectedTypes.length > 0) {
+    matches = matches.filter(b => selectedTypes.includes(b.commonName));
+  } else {
+    matches = [];
+  }
 
   // Get up to 5 common names
   const commonNames = matches.slice(0, 5).map(b => b.commonName);
@@ -90,6 +100,15 @@ searchBox.addEventListener('keydown', (e) => {
     findMatches(searchBox.value);
   }});
 
+
+/*// When any type checkbox changes, re-run the search (only if there is a non-empty query)
+const typeCheckboxes = document.querySelectorAll('.type-filter');
+typeCheckboxes.forEach(cb => cb.addEventListener('change', () => {
+  const q = (searchBox && searchBox.value) ? searchBox.value.trim() : '';
+  if (q.length > 0) {
+    findMatches(q);
+  }
+}));*/
 // Populate scientific name dropdown
 const sciDropdown = document.getElementById('scientific-dropdown');
 if (sciDropdown) {
