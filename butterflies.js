@@ -133,6 +133,9 @@ function listMatches(t){
   if (searchList.children.length === 0){
     listDiv.remove(); // remove if no matches
   }
+  if (t === "") {
+    listDiv.remove(); // remove if search box is empty
+  }
   return listDiv;
 } 
 

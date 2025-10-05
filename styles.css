@@ -51,7 +51,7 @@
   border-collapse: separate; /* allow radius to show */
   border-spacing: 0;         /* no gaps between cells */
   overflow: hidden;          /* clip to rounded corners */
-  background: #e9ffe4;
+  background: #f3f3ff;
 }
 
 /* Cell borders + spacing */
@@ -77,7 +77,6 @@
   border-collapse: separate; /* allow radius to show */
   border-spacing: 0;         /* no gaps between cells */
   overflow: hidden;          /* clip to rounded corners */
-  background: #ffe4e4;
 }
 
 .cloned-table td, .cloned-table th {
@@ -87,4 +86,54 @@
   border-top: 1px solid #ccc;
   border-left: 1px solid #ccc;
 }
+
+/* ===== Search results styling ===== */
+#search-results {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border: 1px solid #e1e9f8;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(20,40,80,0.04);
+}
+
+#search-results ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#search-results li {
+  margin: 0.75rem 0;
+}
+
+/* Cloned tables appear as cards inside the results */
+.cloned-table {
+  background: #fff;
+  border: 1px solid #dfe8f8;
+  border-radius: 8px;
+}
+
+/* Images inside cloned tables: responsive row layout */
+.cloned-table td img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  border-radius: 6px;
+}
+
+/* Make images line up nicely on wider screens */
+@media (min-width: 720px) {
+  .cloned-table td img { height: 140px; object-fit: cover; }
+}
+
+/* Small helper to emphasize the section title if you add one */
+#search-results h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  color: #21304a;
+}
+
+/* When no results, give the message some breathing room */
+#search-results:empty { display: none; }
 
