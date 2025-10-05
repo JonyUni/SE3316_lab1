@@ -130,15 +130,8 @@ function listMatches(t){
       searchList.appendChild(li);
     }}
   listDiv.appendChild(searchList);
-  if(t == ""){
-    listDiv.remove();; // clear if search is empty
-  }
-  if (searchList.children.length === 0){
-    listDiv.remove(); // remove if no matches
-  }
   return listDiv;
 } 
-
 searchBtn.addEventListener('click', () => findMatches(searchBox.value));
 searchBox.addEventListener('keyup', (e) => {
   if (e.key === 'Enter') {
