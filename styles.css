@@ -88,30 +88,3 @@
   border-left: 1px solid #ccc;
 }
 
-/* Search results container (cloned tables appear here) */
-#search-results {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: #f6f9ff; /* subtle blue tint to separate from page */
-  border: 1px solid #d7e0f2;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(24,39,75,0.04);
-}
-
-#search-results ol {
-  margin: 0;
-  padding-left: 1.25rem;
-}
-
-#search-results li {
-  margin: 0.75rem 0;
-}
-
-/* Make cloned tables look like cards inside the results area */
-.cloned-table {
-  background: #ffffff; /* white card */
-  border: 1px solid #cfd8e8;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(12,34,60,0.06);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}

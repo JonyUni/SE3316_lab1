@@ -130,18 +130,23 @@ function listMatches(t){
       searchList.appendChild(li);
     }}
   listDiv.appendChild(searchList);
+  if (searchList.children.length === 0){
+    listDiv.remove(); // remove if no matches
+  }
   return listDiv;
 } 
-searchBtn.addEventListener('click', () => findMatches(searchBox.value));
-searchBox.addEventListener('keyup', (e) => {
-  if (e.key === 'Enter') {
-    findMatches(searchBox.value);
-  }
-  const text = searchBox.value.trim();
-  listMatches(text);
-  });
-for (const checkbox of checkboxes) {
-  checkbox.addEventListener('change', () => {
+
+  searchBtn.addEventListener('click', () => findMatches(searchBox.value));
+  searchBox.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') {
+      findMatches(searchBox.value);
+    }
     const text = searchBox.value.trim();
     listMatches(text);
-  })};
+  });
+  for (const checkbox of checkboxes) {
+    checkbox.addEventListener('change', () => {
+      const text = searchBox.value.trim();
+      listMatches(text);
+    });
+  };
