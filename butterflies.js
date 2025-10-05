@@ -17,7 +17,7 @@ const butterfliesData = [
     {
       commonName: "Common Buckeye",
       scientificName: "Junonia coenia",
-      description: `2-2 1/2" (51-63 mm). Wings scalloped and rounded except at drawn-out FW tip. Highly variable. Above, tawny-brown to dark brown; 2 orange bars in FW cell, orange submarginal band on HW, white band diagonally crossing FW. 2 bright eyespots on each wing above...`
+      description: `	2-2 1/2" (51-63 mm). Wings scalloped and rounded except at drawn-out FW tip. Highly variable. Above, tawny-brown to dark brown; 2 orange bars in FW cell, orange submarginal band on HW, white band diagonally crossing FW. 2 bright eyespots on each wing above: on FW, 1 very small near tip and 1 large eyespot in white FW bar; on HW, 1 large eyespot near upper margin and 1 small eyespot below it. Eyespots black, yellow-rimmed, with iridescent blue and lilac irises. Beneath, FW resembles above in lighter shades; HW eyespots tiny or absent, rose-brown to tan, with vague crescent-shaped markings.`
     },
     {
       commonName: "American Copper",
@@ -50,8 +50,13 @@ const butterfliesData = [
       description: `2-2 1/4" (51-57 mm). FW tip extended slightly, rounded. Above, salmon-orange with black blotches, black-patterned margins, and broadly black FW tips with clear white spots; outer HW crossed by small black-rimmed blue spots...`
     }
   ];
-  const searchBox = document.getElementById('butterfly-search');
-  const searchBtn = document.getElementById('search-btn');
+const searchBox = document.getElementById('butterfly-search');
+const searchBtn = document.getElementById('search-btn');
+const searchDiv = document.getElementById("search-container");
+const butterflyList = document.getElementById('butterfly-list');
+const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+
   
 function findMatches(q) {
   q = q.toLowerCase().trim();
@@ -80,10 +85,7 @@ function findMatches(q) {
   } else {
     matches = [];
   }
-
-  // Get up to 5 common names
-  const commonNames = matches.slice(0, 5).map(b => b.commonName);
-
+  const commonNames = matches.map(match => match.commonName);
   if (commonNames.length > 0) {
     alert("Matches found: " + commonNames.join(", "));
   } else {
@@ -94,37 +96,59 @@ function findMatches(q) {
   return matches;
 }
 
+function listMatches(t){
+  let listDiv = document.querySelector("#search-results"); // assume it exists or will be created once
+  if (listDiv) {
+    listDiv.remove();
+  }
+  listDiv = document.createElement("div");
+  listDiv.id = "search-results";
+  searchDiv.insertAdjacentElement("afterend", listDiv);
+  let searchList = document.createElement("ol");
+  t = t.toLowerCase().trim();
+
+  const tables = butterflyList.querySelectorAll("table");
+  for (const table of tables) {
+    let hasMatch = Array.from(table.querySelectorAll("td, th"))
+      .some(cell => cell.textContent.toLowerCase().includes(t));
+
+    const value = table.rows[1].cells[1].textContent;
+    let hasTypeMatch = false;
+    const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
+    for (const type of selectedTypes) {
+      if (value === type) {
+        hasTypeMatch = true;}
+    }
+    hasMatch = hasMatch && hasTypeMatch;
+
+    if (hasMatch) {
+      // clone the whole table
+      const clone = table.cloneNode(true);
+      clone.classList.add("cloned-table");
+      const li = document.createElement("li");
+      li.appendChild(clone);
+      searchList.appendChild(li);
+    }}
+  listDiv.appendChild(searchList);
+  if(t == ""){
+    listDiv.remove();; // clear if search is empty
+  }
+  if (searchList.children.length === 0){
+    listDiv.remove(); // remove if no matches
+  }
+  return listDiv;
+} 
+
 searchBtn.addEventListener('click', () => findMatches(searchBox.value));
-searchBox.addEventListener('keydown', (e) => {
+searchBox.addEventListener('keyup', (e) => {
   if (e.key === 'Enter') {
     findMatches(searchBox.value);
-  }});
-
-
-/*// When any type checkbox changes, re-run the search (only if there is a non-empty query)
-const typeCheckboxes = document.querySelectorAll('.type-filter');
-typeCheckboxes.forEach(cb => cb.addEventListener('change', () => {
-  const q = (searchBox && searchBox.value) ? searchBox.value.trim() : '';
-  if (q.length > 0) {
-    findMatches(q);
   }
-}));*/
-// Populate scientific name dropdown
-const sciDropdown = document.getElementById('scientific-dropdown');
-if (sciDropdown) {
-  butterfliesData.forEach(butterfly => {
-    const opt = document.createElement('option');
-    opt.value = butterfly.scientificName;
-    opt.textContent = butterfly.scientificName;
-    sciDropdown.appendChild(opt);
+  const text = searchBox.value.trim();
+  listMatches(text);
   });
-  // Show info when a butterfly is selected
-  sciDropdown.addEventListener('change', function() {
-    const selected = sciDropdown.value;
-    if (!selected) return;
-    const butterfly = butterfliesData.find(b => b.scientificName === selected);
-    if (butterfly) {
-      alert(`Common Name: ${butterfly.commonName}\nDescription: ${butterfly.description}`);
-    }
-  });
-}
+for (const checkbox of checkboxes) {
+  checkbox.addEventListener('change', () => {
+    const text = searchBox.value.trim();
+    listMatches(text);
+  })};

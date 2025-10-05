@@ -70,3 +70,48 @@
 
 /* Make the label column a bit narrower */
 .butterfly-list th { width: 12rem; font-weight: 700; }
+.cloned-table {
+  width: 100%;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  border-collapse: separate; /* allow radius to show */
+  border-spacing: 0;         /* no gaps between cells */
+  overflow: hidden;          /* clip to rounded corners */
+  background: #ffe4e4;
+}
+
+.cloned-table td, .cloned-table th {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid #ccc;
+  border-left: 1px solid #ccc;
+}
+
+/* Search results container (cloned tables appear here) */
+#search-results {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f6f9ff; /* subtle blue tint to separate from page */
+  border: 1px solid #d7e0f2;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(24,39,75,0.04);
+}
+
+#search-results ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#search-results li {
+  margin: 0.75rem 0;
+}
+
+/* Make cloned tables look like cards inside the results area */
+.cloned-table {
+  background: #ffffff; /* white card */
+  border: 1px solid #cfd8e8;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(12,34,60,0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
